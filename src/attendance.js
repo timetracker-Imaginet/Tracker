@@ -83,7 +83,7 @@ export function buildDay(events, { now = Date.now(), dayEnd, officeEvents = [] }
       if (p.kind === 'work' || p.start < a.from - MIN || p.end > a.to + MIN) continue
       p.reason = a.reason === 'other' && a.note ? `Other: ${String(a.note).slice(0, 200)}` : r.label
       p.answered = true
-      if (r.work) p.kind = 'work'
+      if (r.work) { p.kind = 'work'; p.away = true } // work away from the desk (meeting, call, training): shown apart
     }
   }
 
@@ -145,11 +145,12 @@ export function buildDay(events, { now = Date.now(), dayEnd, officeEvents = [] }
     stillWorking: live && state === 'work',
     status: nowState,
     workMinutes: sum('work'),
+    awayWorkMinutes: Math.round(merged.filter(p => p.away).reduce((s, p) => s + p.end - p.start, 0) / MIN), // part of workMinutes
     idleMinutes: sum('idle'),
     breakMinutes: sum('break'),
     eventMinutes: sum('event'),
     offlineMinutes: sum('offline'),
-    pieces: merged.map(p => ({ kind: p.kind, start: iso(p.start), end: iso(p.end), reason: p.reason || undefined })),
+    pieces: merged.map(p => ({ kind: p.kind, start: iso(p.start), end: iso(p.end), reason: p.reason || undefined, away: p.away || undefined })),
   }
 }
 
