@@ -72,6 +72,15 @@ r.get('/agent-devices', async (req, res) => {
   res.json({ latest, devices })
 })
 
+// Is the desktop agent running for this person right now? It beats once a minute, so a beat in the last
+// 3 minutes means yes. The portal shows only the "tracker not running" page until this is true.
+r.get('/agent-running', async (req, res) => {
+  const [row] = await query(
+    `SELECT 1 FROM agent_devices WHERE user_id = ? AND revoked_at IS NULL AND uninstalled_at IS NULL
+      AND last_seen_at > UTC_TIMESTAMP() - INTERVAL 3 MINUTE LIMIT 1`, [req.user.id])
+  res.json({ running: !!row })
+})
+
 // ---- Manual check-in / check-out from the web (usually a phone) ----
 // Today's state for me: when I checked in / out, if at all.
 r.get('/checkin', async (req, res) => {
