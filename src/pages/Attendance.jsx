@@ -16,6 +16,7 @@ const KIND = {
   idle: { bar: 'bg-idle', tone: 'idle', label: 'Idle' },
   break: { bar: 'bg-brk', tone: 'brk', label: 'Break' },
   offline: { bar: 'bg-off', tone: 'off', label: 'Offline' },
+  away: { bar: 'bg-away', tone: 'away', label: 'Meeting / call' }, // answered as work away from the desk: counted as work, shown apart
   event: { bar: 'bg-violet', tone: 'none', label: 'Office event' }, // logged Fun Friday etc.: counted apart
   // Phone check-in before the PC came on (or after it went off, until phone check-out). Not work, not a break.
   checked_in: { bar: 'stripe-checkin', tone: 'none', label: 'Checked in, not at desk' },
@@ -86,9 +87,9 @@ function DayBar({ pieces, lastSeen, gaps = [] }) {
       <div className="relative h-[38px] rounded-md bg-surface-2">
         <div className="absolute inset-0 rounded-md overflow-hidden">
           {pieces.map((p, i) => (
-            <div key={i} className={`group absolute top-0 bottom-0 ${KIND[p.kind].bar}`}
+            <div key={i} className={`group absolute top-0 bottom-0 ${KIND[p.away ? 'away' : p.kind].bar}`}
               style={{ left: `${pct(Date.parse(p.start))}%`, width: `${Math.max(pct(Date.parse(p.end)) - pct(Date.parse(p.start)), 0.3)}%` }}
-              title={`${KIND[p.kind].label}${p.reason ? ` (${p.reason})` : ''} · ${time(p.start)}–${time(p.end)}`} />
+              title={`${KIND[p.away ? 'away' : p.kind].label}${p.reason ? ` (${p.reason})` : ''} · ${time(p.start)}–${time(p.end)}`} />
           ))}
           {/* Not tracked: the agent sent nothing (stopped, PC off without sleep…). Striped on top of whatever the day shows. */}
           {gaps.map((g, i) => (
@@ -138,8 +139,9 @@ const EXT = { on: ['ok', 'Extension on'], off: ['late', 'Extension off'], other:
 // Where the day's time went: one proportional bar and short "● Label 1h 15m" chips. Zero values fade out.
 function TimeSplit({ d }) {
   const parts = [
-    { key: 'desk', label: 'At desk', min: d.workMinutes, bar: 'bg-ok',
+    { key: 'desk', label: 'At desk', min: d.workMinutes - (d.awayWorkMinutes || 0), bar: 'bg-ok',
       tip: 'Working at the computer' },
+    { key: 'away', label: 'Meetings / calls', min: d.awayWorkMinutes || 0, bar: 'bg-away', tip: 'Away from the desk but working (meeting, client call, learning) — counted in working hours' },
     { key: 'idle', label: 'Idle', min: d.idleMinutes, bar: 'bg-idle', tip: 'PC on, no activity', warn: d.idleMinutes > 60 },
     { key: 'break', label: 'Breaks', min: d.breakMinutes, bar: 'bg-brk', tip: 'Locked or away', warn: d.breakMinutes > 90 },
     { key: 'event', label: 'Event', min: d.eventMinutes || 0, bar: 'bg-violet', tip: 'Office event (Fun Friday, birthday…)' },
@@ -1015,7 +1017,7 @@ function DayDetail({ data, lead, isToday, hideRing = false, admin = false, onCha
           <ul className="divide-y divide-line">
             {d.pieces.filter(away).map((p, i) => (
               <li key={i} className="flex flex-wrap justify-between gap-3 px-5 py-3 text-sm">
-                <span className="flex items-center gap-2 text-fg"><StatusDot tone={KIND[p.kind].tone} />{p.reason || KIND[p.kind].label}</span>
+                <span className="flex items-center gap-2 text-fg"><StatusDot tone={p.away ? 'away' : KIND[p.kind].tone} />{p.reason || KIND[p.kind].label}</span>
                 <span className="font-mono font-light text-[13px] text-fg-2">{time(p.start)} – {time(p.end)} · {hm(Math.round((Date.parse(p.end) - Date.parse(p.start)) / 60000))}</span>
               </li>
             ))}
