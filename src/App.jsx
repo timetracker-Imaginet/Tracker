@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './auth.jsx'
+import { api } from './lib/api.js'
 import Layout from './components/Layout.jsx'
 import MobileApp from './mobile/MobileApp.jsx'
 import { useIsPhone } from './mobile/useIsPhone.js'
@@ -70,6 +71,38 @@ export default function App() {
 
   // Phones get the mobile app (own screens and tabs). Clients keep the normal pages.
   if (phone && user.role !== 'client') return <><Toaster /><MobileApp /></>
+
+  // Staff on a computer: no running tracker agent → only the "tracker not running" page.
+  if (!admin && !client) return <AgentGate><AppRoutes user={user} admin={admin} client={client} home={home} /></AgentGate>
+  return <AppRoutes user={user} admin={admin} client={client} home={home} />
+}
+
+function AgentGate({ children }) {
+  const { logout } = useAuth()
+  const [running, setRunning] = useState(null)
+  useEffect(() => {
+    let live = true
+    const check = () => api('/attendance/agent-running').then(d => live && setRunning(d.running)).catch(() => live && setRunning(true)) // server hiccup: don't lock people out
+    check()
+    const t = setInterval(check, 30000)
+    return () => { live = false; clearInterval(t) }
+  }, [])
+  if (running === null) return <div className="min-h-screen grid place-items-center text-slate-400">Loading…</div>
+  if (running) return children
+  return (
+    <div className="min-h-screen p-6 max-w-5xl mx-auto">
+      <Toaster />
+      <div className="flex items-center justify-between mb-2">
+        <h1 className="text-xl font-semibold text-slate-900">Time Tracker is not running on this computer</h1>
+        <button onClick={logout} className="text-sm text-fg-3 hover:underline">Sign out</button>
+      </div>
+      <p className="text-slate-500 mb-4">Install or start the Time Tracker app to use the portal. This page opens the portal by itself within 30 seconds of the app starting.</p>
+      <Download />
+    </div>
+  )
+}
+
+function AppRoutes({ user, admin, client, home }) {
 
   return (
     <>
