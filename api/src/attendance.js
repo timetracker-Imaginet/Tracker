@@ -226,7 +226,7 @@ export async function officeEventsBetween(from, to) {
   const out = {}
   for (const r of rows) {
     const date = String(r.event_date).slice(0, 10)
-    ;(out[date] ||= []).push({ from: at(date, r.logged_start), to: at(date, r.logged_end), label: `Event – ${r.type || r.title}` })
+    ;(out[date] ||= []).push({ from: at(date, r.logged_start), to: at(date, r.logged_end), label: `Event â€“ ${r.type || r.title}` })
   }
   return out
 }
