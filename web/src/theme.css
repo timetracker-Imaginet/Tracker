@@ -1,0 +1,260 @@
+/*
+  ImagiNET Tracker theme — THE ONE PLACE FOR COLOURS. Follows DESIGN.md (read it before any UI change).
+
+  Colours come from the ImagiNET logo: one purple family, from near-black violet (#1A0833) to pale
+  orchid (#F4EDFA). Pages are pure black (dark) or pure white (light). Cards separate from the page
+  by a hairline border and a soft shadow, not by a different fill.
+
+  Token names (use these in pages):
+    bg-bg, bg-surface, bg-surface-2, border-line, text-fg, text-fg-2, text-fg-3,
+    bg-violet / text-violet, text-violet-strong, bg-violet-tint, bg-grad-brand (class .grad-brand),
+    status: ok, away, idle, brk, off  (violet is never a status)
+    shadow-card, rounded-md (11px), rounded-lg (16px), rounded-xl (22px)
+    font-display (Outfit), font-sans (Inter), font-mono (JetBrains Mono)
+
+  Older names (canvas, elevated, cat-*, slate-*, indigo-*, green/amber/red/rose) are re-pointed
+  to these tokens so older screens follow the theme until they are rebuilt. Do not use them in new code.
+
+  Two themes, same names: dark in :root (default), light in [data-theme="light"].
+  The switch is src/lib/theme.jsx (remembered per computer; first visit follows the OS).
+*/
+@theme inline {
+  /* Design tokens (DESIGN.md §2) */
+  --color-bg: var(--t-bg);
+  --color-surface: var(--t-surface);
+  --color-surface-2: var(--t-surface-2);
+  --color-line: var(--t-line);
+  --color-fg: var(--t-fg);
+  --color-fg-2: var(--t-fg-2);
+  --color-fg-3: var(--t-fg-3);
+  --color-violet: var(--t-violet);
+  --color-violet-strong: var(--t-violet-strong);
+  --color-violet-tint: var(--t-violet-tint);
+  --color-ok: var(--t-ok);
+  --color-away: var(--t-away);
+  --color-idle: var(--t-idle);
+  --color-brk: var(--t-brk);
+  --color-off: var(--t-off);
+  /* Holiday calendar kinds (bg-cal-holiday, bg-cal-holiday-tint, text-cal-holiday-text, …) */
+  --color-cal-holiday: var(--t-cal-holiday);   --color-cal-holiday-tint: var(--t-cal-holiday-tint);   --color-cal-holiday-text: var(--t-cal-holiday-text);
+  --color-cal-event: var(--t-cal-event);       --color-cal-event-tint: var(--t-cal-event-tint);       --color-cal-event-text: var(--t-cal-event-text);
+  --color-cal-birthday: var(--t-cal-birthday); --color-cal-birthday-tint: var(--t-cal-birthday-tint); --color-cal-birthday-text: var(--t-cal-birthday-text);
+  --color-cal-anniv: var(--t-cal-anniv);       --color-cal-anniv-tint: var(--t-cal-anniv-tint);       --color-cal-anniv-text: var(--t-cal-anniv-text);
+
+  /* Brand scale from the logo — the only purples allowed */
+  --color-brand-950: #1A0833;
+  --color-brand-900: #2A0E4C;
+  --color-brand-800: #442268;
+  --color-brand-700: #58317E;
+  --color-brand-600: #68428C;
+  --color-brand-500: #7B519D;
+  --color-brand-400: #8C5FB1;
+  --color-brand-300: #A077C6;
+  --color-brand-200: #B98FD7;
+  --color-brand-100: #D1ADE9;
+  --color-brand-50: #F4EDFA;
+
+  --shadow-card: var(--t-shadow-card);
+  --radius-md: 11px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* ---- Older names, re-pointed (do not use in new code) ---- */
+  --color-canvas: var(--t-bg);
+  --color-elevated: var(--t-surface-2);
+  --color-sidebar: var(--t-surface);
+  --color-line-strong: var(--t-line);
+  --color-brand-deep: #442268;
+  --color-violet-hover: var(--t-violet);
+  --color-violet-light: var(--t-violet);
+  --color-violet-sheen: var(--t-violet-strong);
+  --color-warn: var(--t-idle);
+  --color-bad: var(--t-off);
+  --color-info: var(--t-violet);
+  --color-cat-work: var(--t-ok);
+  --color-cat-away: var(--t-away);
+  --color-cat-idle: var(--t-idle);
+  --color-cat-break: var(--t-brk);
+  --color-cat-off: var(--t-off);
+  --color-brand: var(--t-violet);
+  --color-ink: #FFFFFF;
+  --color-white: #FFFFFF; /* real white: text on the purple panel and on gradient buttons */
+  --color-slate-50: var(--t-surface-2);
+  --color-slate-100: var(--t-surface-2);
+  --color-slate-200: var(--t-line);
+  --color-slate-300: var(--t-fg-3);
+  --color-slate-400: var(--t-fg-3);
+  --color-slate-500: var(--t-fg-3);
+  --color-slate-600: var(--t-fg-2);
+  --color-slate-700: var(--t-fg-2);
+  --color-slate-800: var(--t-fg);
+  --color-slate-900: var(--t-fg);
+  --color-indigo-50: var(--t-violet-tint);
+  --color-indigo-100: var(--t-violet-tint);
+  --color-indigo-200: var(--t-violet-tint);
+  --color-indigo-300: var(--t-violet);
+  --color-indigo-400: var(--t-violet);
+  --color-indigo-500: var(--t-violet);
+  --color-indigo-600: var(--t-violet);
+  --color-indigo-700: var(--t-violet-strong);
+  --color-indigo-950: #442268;
+  --color-green-50: var(--t-ok-tint);
+  --color-green-100: var(--t-ok-tint);
+  --color-green-200: var(--t-ok-tint);
+  --color-green-500: var(--t-ok);
+  --color-green-600: var(--t-ok);
+  --color-green-700: var(--t-ok);
+  --color-amber-50: var(--t-idle-tint);
+  --color-amber-100: var(--t-idle-tint);
+  --color-amber-300: var(--t-idle);
+  --color-amber-600: var(--t-idle-text);
+  --color-amber-700: var(--t-idle-text);
+  --color-amber-800: var(--t-idle-text);
+  --color-red-50: var(--t-off-tint);
+  --color-red-100: var(--t-off-tint);
+  --color-red-200: var(--t-off-tint);
+  --color-red-300: var(--t-off);
+  --color-red-500: var(--t-off);
+  --color-red-600: var(--t-off-text);
+  --color-red-700: var(--t-off-text);
+  --color-rose-50: var(--t-off-tint);
+  --color-rose-300: var(--t-off);
+  --color-rose-500: var(--t-off-text);
+  --shadow-pop: var(--t-shadow-card);
+  --shadow-glow: var(--t-shadow-btn);
+}
+
+/* ---------- Dark (default): pure black ---------- */
+:root {
+  color-scheme: dark;
+  --t-bg: #000000;
+  --t-surface: #0D0A12;
+  --t-surface-2: #181220;
+  --t-line: rgb(185 143 215 / 0.16);
+  --t-fg: #F5F0FA;
+  --t-fg-2: #B8AFC7;
+  --t-fg-3: #8F869E;
+  --t-violet: #A077C6;
+  --t-violet-strong: #D1ADE9;
+  --t-violet-tint: rgb(160 119 198 / 0.16);
+  --t-ok: #34D399;
+  --t-away: #60A5FA;
+  --t-idle: #FBBF24;
+  --t-brk: #FB923C;
+  --t-off: #FB7185;
+  /* tints and readable text for status chips */
+  --t-ok-tint: rgb(52 211 153 / 0.14);
+  --t-idle-tint: rgb(251 191 36 / 0.14);
+  --t-idle-text: #FBBF24;
+  --t-off-tint: rgb(251 113 133 / 0.14);
+  --t-off-text: #FB7185;
+  --grad-brand: linear-gradient(100deg, #68428C, #8C5FB1);
+  --grad-panel: linear-gradient(155deg, #1A0833, #442268 55%, #68428C);
+  --t-shadow-card: 0 1px 2px rgb(0 0 0 / 0.6), 0 8px 24px rgb(0 0 0 / 0.5);
+  --t-shadow-btn: 0 6px 18px rgb(88 49 126 / 0.45);
+  --t-scroll: #2A2235;
+  /* Holiday calendar kinds: dot / tint (cell + chip fill) / text */
+  --t-cal-holiday: #F5B83D;  --t-cal-holiday-tint: rgb(245 184 61 / 0.16);  --t-cal-holiday-text: #FAD27A;
+  --t-cal-event: #B98FD7;    --t-cal-event-tint: rgb(185 143 215 / 0.18);   --t-cal-event-text: #D1ADE9;
+  --t-cal-birthday: #F472B6; --t-cal-birthday-tint: rgb(244 114 182 / 0.16); --t-cal-birthday-text: #F9A8D4;
+  --t-cal-anniv: #34D399;    --t-cal-anniv-tint: rgb(52 211 153 / 0.15);    --t-cal-anniv-text: #6EE7B7;
+}
+
+/* ---------- Light: pure white ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+  --t-bg: #FFFFFF;
+  --t-surface: #FFFFFF;
+  --t-surface-2: #F7F3FB;
+  --t-line: rgb(68 34 104 / 0.12);
+  --t-fg: #1A0833;
+  --t-fg-2: #55486B;
+  --t-fg-3: #7A6E8F;
+  --t-violet: #7B519D;
+  --t-violet-strong: #442268;
+  --t-violet-tint: #F4EDFA;
+  --t-ok: #059669;
+  --t-away: #2F7DE1;
+  --t-idle: #D99A0B;
+  --t-brk: #EA7A1C;
+  --t-off: #E5546B;
+  --t-ok-tint: #E7F6EF;
+  --t-idle-tint: #FFF4DC;
+  --t-idle-text: #8A5A00;
+  --t-off-tint: #FDECEF;
+  --t-off-text: #B4233A;
+  --grad-brand: linear-gradient(100deg, #58317E, #8C5FB1);
+  --grad-panel: linear-gradient(155deg, #2A0E4C, #58317E 55%, #8C5FB1);
+  --t-shadow-card: 0 1px 2px rgb(68 34 104 / 0.06), 0 8px 24px rgb(68 34 104 / 0.08);
+  --t-shadow-btn: 0 6px 18px rgb(88 49 126 / 0.35);
+  --t-scroll: #DCCDEB;
+  --t-cal-holiday: #E0A019;  --t-cal-holiday-tint: #FFF5DD; --t-cal-holiday-text: #8A5A00;
+  --t-cal-event: #7B519D;    --t-cal-event-tint: #F4EDFA;   --t-cal-event-text: #58317E;
+  --t-cal-birthday: #D9468F; --t-cal-birthday-tint: #FDEDF5; --t-cal-birthday-text: #A3245F;
+  --t-cal-anniv: #0E9F6E;    --t-cal-anniv-tint: #E6F6EF;   --t-cal-anniv-text: #046C4E;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg-2);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+h1, h2, h3.font-display, .font-display { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.01em; color: var(--color-fg); }
+.font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.micro { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; color: var(--color-fg-3); }
+
+input, select, textarea { background-color: var(--color-surface); color: var(--color-fg); border-color: var(--color-line); }
+input::placeholder, textarea::placeholder { color: var(--color-fg-3); }
+option { background: var(--color-surface); color: var(--color-fg); }
+:focus-visible { outline: 2px solid var(--color-violet); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+::selection { background: rgb(160 119 198 / 0.30); color: var(--color-fg); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--t-scroll); border-radius: 10px; border: 2px solid var(--color-bg); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Gradients: primary buttons, ring, bars (brand) and the sign-in panel only (panel). */
+.grad-brand, .rail { background: var(--grad-brand); }
+.rail-text { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glass { background: var(--color-surface); }
+
+/* "Working" status dot breathes; others are still. */
+@keyframes breathe { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+.breathe { animation: breathe 2.5s ease-out infinite; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } }
+.fade-up { animation: fade-up 0.25s ease-out; }
+@keyframes shimmer { from { background-position: -200px 0; } to { background-position: calc(200px + 100%) 0; } }
+.skeleton { background: linear-gradient(90deg, var(--color-surface-2), color-mix(in srgb, var(--color-surface-2) 60%, var(--color-surface)), var(--color-surface-2)); background-size: 200px 100%; background-repeat: no-repeat; background-color: var(--color-surface-2); animation: shimmer 1.2s ease-in-out infinite; }
+
+/* Logo: on white, deepen the pale chrome so it reads. */
+[data-theme="light"] .brand-word { filter: brightness(0.62) saturate(1.5); }
+
+/* Sign-in brand panel (DESIGN.md §8): --grad-panel with faint translucent triangles. */
+.brand-panel {
+  position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(620px 460px at 90% 0, rgb(209 173 233 / 0.35), transparent),
+    radial-gradient(520px 420px at 0 100%, rgb(88 49 126 / 0.50), transparent),
+    var(--grad-panel);
+}
+.brand-panel > * { position: relative; z-index: 1; }
+.brand-panel::before, .brand-panel::after {
+  content: ""; position: absolute;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.20), rgb(255 255 255 / 0.02));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.brand-panel::before { right: -90px; bottom: -30px; width: 480px; height: 420px; }
+.brand-panel::after { right: 150px; bottom: 40px; width: 300px; height: 260px; opacity: 0.7; }
+.brand-panel .brand-word { filter: brightness(1.25) !important; }
+.brand-panel .text-fg-3 { color: rgb(255 255 255 / 0.70); }
+.brand-panel-em { background: linear-gradient(100deg, #D1ADE9, #fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

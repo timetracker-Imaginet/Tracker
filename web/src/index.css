@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* All colours live in theme.css. Pages must use its names, never their own hex values. */
+@import "./theme.css";
+
+.rise { animation: rise 0.25s ease-out; }
+@keyframes rise { from { transform: translateY(6px); opacity: 0; } }
+
+/* The how-to accordion caret flips when the <details> is open. */
+.acc-caret { transition: transform .2s ease; }
+details[open] .acc-caret { transform: rotate(180deg); }
+
+/* Brief highlight when the update banner jumps the visitor to an installer card. */
+.flash-ring { animation: flash-ring 1.6s ease-out; }
+@keyframes flash-ring {
+  0%, 15% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-violet) 55%, transparent); }
+  100% { box-shadow: 0 0 0 3px transparent; }
+}
+@keyframes toast-bar { from { width: 100%; } to { width: 0%; } }
+
+/* Every button and link behaves like a button under the cursor. */
+button:not(:disabled), a, [role="button"], label[for], select { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* "Checked in, not at desk": phone check-in while the PC is not in use. Striped so it never reads as idle or break. */
+.stripe-checkin {
+  background-color: color-mix(in srgb, var(--color-idle) 18%, transparent);
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-idle) 70%, transparent) 0 4px, transparent 4px 8px);
+}
+
+/* Phone check-in hero: our violet, with soft magenta and blue glows (same in dark and light). */
+.hero-glow {
+  /* Phone hero: the theme's brand panel (theme.css --grad-panel), with a soft orchid light top-right. */
+  background: radial-gradient(80% 60% at 100% 0%, rgb(185 143 215 / 0.35) 0%, transparent 60%), var(--grad-panel);
+}
+/* Frosted tiles on the hero. */
+.glass { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+/* The toast closes when its bar's animation ends, so the bar keeps running even with reduced motion. */
+@media (prefers-reduced-motion: reduce) { .toast-bar { animation: toast-bar 3.2s linear forwards !important; } }
